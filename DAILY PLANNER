@@ -1,0 +1,117 @@
+
+def print_menu():
+    print('\n======= DAILY PLANNER =======')
+    print('1. View Daily Activities')
+    print('2. Add a New Activity')
+    print('3. Remove an Activity')
+    print('4. Mark Activity as Completed')
+    print('5. Exit')
+
+
+def get_choice():
+    while True:
+        choice = input('Enter your choice: ')
+        valid_choices = ('1', '2', '3', '4', '5')
+
+        if choice not in valid_choices:
+            print('Invalid choice! Try again.')
+            continue
+        else:
+            return choice
+
+
+def display_activities(activities):
+    if not activities:
+        print('No activities planned yet.')
+        return
+
+    print('\nYour Daily Activities:')
+    for index, activity in enumerate(activities, start=1):
+        status = 'Completed' if activity['completed'] else 'Pending'
+        print(f"{index}. {activity['name']} - {status}")
+
+
+def add_activity(activities):
+    while True:
+        activity = input('Enter a new activity: ').strip()
+
+        if len(activity) != 0:
+            activities.append({
+                'name': activity,
+                'completed': False
+            })
+            print('Activity added successfully!')
+            break
+        else:
+            print('Invalid activity!')
+
+
+def remove_activity(activities):
+    if not activities:
+        print('No activities to remove.')
+        return
+
+    display_activities(activities)
+
+    while True:
+        try:
+            activity_number = int(input('Enter activity number to remove: '))
+
+            if 1 <= activity_number <= len(activities):
+                activities.pop(activity_number - 1)
+                print('Activity removed successfully!')
+                break
+            else:
+                print('Invalid activity number!')
+        except ValueError:
+            print('Please enter a valid number.')
+
+
+def complete_activity(activities):
+    if not activities:
+        print('No activities to complete.')
+        return
+
+    display_activities(activities)
+
+    while True:
+        try:
+            activity_number = int(input('Enter activity number to complete: '))
+
+            if 1 <= activity_number <= len(activities):
+                activities[activity_number - 1]['completed'] = True
+                print('Activity marked as completed!')
+                break
+            else:
+                print('Invalid activity number!')
+        except ValueError:
+            print('Please enter a valid number.')
+
+
+def main():
+    activities = []
+
+    while True:
+        print_menu()
+
+        choice = get_choice()
+
+        if choice == '1':
+            display_activities(activities)
+
+        elif choice == '2':
+            add_activity(activities)
+
+        elif choice == '3':
+            remove_activity(activities)
+
+        elif choice == '4':
+            complete_activity(activities)
+
+        elif choice == '5':
+            print('Thank you for using Daily Planner. Goodbye!')
+            break
+
+
+if __name__ == '__main__':
+    main()

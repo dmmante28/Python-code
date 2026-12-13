@@ -1,0 +1,46 @@
+
+def get_amount():
+    while True:
+        try:
+            amount = float(input('Enter the amount of money you want to convert: '))
+            if amount <= 0:
+                raise ValueError()
+            return amount
+        except ValueError:
+            print('The amount is not valid')
+
+
+def get_currency(label):
+    currencies = ('NGN', 'GHS', 'ZAR')
+    while True:
+        currency = input(f'{label} currency (NGN/GHS/ZAR): ').upper()
+        if currency not in currencies:
+            print('The currency is not valid')
+        else:
+            return currency
+
+
+def convert(amount, source_currency, target_currency):
+    exchange_rates = {
+        'NGN': {'GHS': 0.0080, 'ZAR': 0.0120},
+        'GHS': {'NGN': 125.00, 'ZAR': 1.50},
+        'ZAR': {'NGN': 83.33, 'GHS': 0.67},
+    }
+
+    if source_currency == target_currency:
+        return amount
+
+    return amount * exchange_rates[source_currency][target_currency]
+
+
+def main():
+    amount = get_amount()
+    source_currency = get_currency('Source')
+    target_currency = get_currency('Target')
+    converted_amount = convert(amount, source_currency, target_currency)
+
+    print(f'{amount:.2f} {source_currency} is equal to {converted_amount:.2f} {target_currency}')
+
+
+if __name__ == "__main__":
+    main()
